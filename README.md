@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wrapperio
+
+A modern, responsive web interface for interacting with Google's Gemini AI models. This project provides a streamlined wrapper that separates system instructions (prompt engineering) from user inputs, allowing for highly tailored AI personas and consistent outputs.
+
+## Features
+
+* **Split-Prompt Architecture:** Distinct input fields for System Instructions (Header Prompt) and User Queries.
+* **Rich Text Rendering:** Full support for Markdown formatting (bold, italics, lists, code blocks) in AI responses via `react-markdown` and `@tailwindcss/typography`.
+* **Dark Mode:** Integrated Light/Dark theme toggle using modern Tailwind CSS v4 variants.
+* **Official SDK Integration:** Powered by the official `@google/genai` SDK for secure and reliable API communication.
+* **Responsive Design:** Mobile-friendly UI built with Tailwind CSS and Lucide React icons.
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+* [Node.js](https://nodejs.org/) (v18 or higher recommended)
+* npm, yarn, or pnpm
+
+You will also need an active API key from **Google AI Studio**.
 
 ## Getting Started
 
-First, run the development server:
+Follow these instructions to set up and run the project locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone [https://github.com/your-username/your-repo-name.git](https://github.com/your-username/your-repo-name.git)
+cd your-repo-name
+```
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+To securely connect the application to the Gemini API, you must configure your local environment variables.
+1. Obtain a free API key from Google AI Studio.
+2. Create a new file in the root directory of your project named exactly .env.local.
+3. Add your API key to the file using the following format:
+
+```bash
+GEMINI_API_KEY=your_actual_api_key_here
+```
+
+_Note: The .env.local file is included in the .gitignore by default. Never commit your actual API key to version control._
+
+### 4. Run the development server
+Start the local Next.js development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. System Instructions (Prompt Header): Use the top input box to define the AI's persona, constraints, or formatting rules (e.g., "You are an expert software engineer. Explain concepts concisely and always provide code examples.").
 
-## Learn More
+2. Your Prompt: Use the bottom input box to ask your specific question or provide the task context.
 
-To learn more about Next.js, take a look at the following resources:
+3. Click the Send button (or the arrow icon) to generate the response.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. Use the Sun/Moon icon in the top right corner to toggle between Light and Dark modes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Technologies Used
 
-## Deploy on Vercel
+* **Framework:** Next.js (App Router)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+* **Styling:** Tailwind CSS v4
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* **AI Provider:** Google Gemini API (@google/genai)
+
+* **Icons:** Lucide React
+
+* **Markdown Parsing:** React Markdown
